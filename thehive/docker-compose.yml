@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.10
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - http.host=0.0.0.0
+    ports:
+      - "9201:9200"
+
+  thehive:
+    image: thehiveproject/thehive:latest
+    depends_on:
+      - elasticsearch
+    ports:
+      - "9000:9000"
+    environment:
+      - APPLICATION_SECRET=SomeSecretKey1234567890
+      - ES_HOSTS=http://elasticsearch:9200
